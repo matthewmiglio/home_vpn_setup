@@ -12,7 +12,7 @@ Goal: 3 to 5 identical boxes, about $57 each, set up by one script.
 | Self-hosted control server | Not now. Headscale later if wanted. | The boxes stay the same if I switch. |
 | Board | Orange Pi Zero 3, 1GB | Gigabit ethernet on the board, roughly 150 to 300 Mbps over the VPN. Cheaper than any new prebuilt. |
 | OS | Armbian (Debian based) | Good support for the H618 chip. |
-| Case | 3D printed on the A1 mini | Design after the boards arrive, from measurements of a real board. |
+| Case | 3D printed on the A1 mini | See [Case](#case) below. |
 | ESP32 | Rejected | Only a few Mbps of WireGuard, no Tailscale client, too little memory to route traffic. |
 | Raspberry Pi Zero 2 W | Rejected | Needs a USB ethernet adapter (about 100 Mbps max), ends up the same price and slower. |
 | Custom circuit board | Rejected | Only saves money at hundreds of units. |
@@ -32,6 +32,16 @@ Goal: 3 to 5 identical boxes, about $57 each, set up by one script.
 Also needed once: a microSD card reader for the PC, if the PC has no slot.
 
 Not needed: monitor, keyboard, micro-HDMI cable (setup is over SSH), fans or heatsinks (add a $2 stick-on heatsink only for a hot location).
+
+## Case
+
+Print file: [`hardware/case/orange-pi-zero-3-case.stl`](../hardware/case/orange-pi-zero-3-case.stl). All 7 parts are already laid flat and fit on the 170 x 170 mm bed of an A1 mini: the box, the lid (its side hooks lock into grooves in the walls), 4 spacers for the board's mounting posts, and a bar that sits in the vertical slot on the front.
+
+![Case parts, exploded view](../hardware/case/render-exploded.png)
+
+Print layout:
+
+![Case parts laid out on the print bed](../hardware/case/render-print-plate.png)
 
 ## Before using spare SD cards
 
