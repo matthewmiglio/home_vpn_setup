@@ -20,9 +20,11 @@ Goal: 3 to 5 identical boxes, about $57 each, set up by one script.
 
 ## Parts per box
 
+![Orange Pi Zero 3 with labeled ports](orange-pi-zero-3.jpg)
+
 | Part | Source | Cost |
 |---|---|---|
-| Orange Pi Zero 3, "1GB+Power Supply" option | Amazon, sold by Orange Pi, ordered 2026-11-30, arriving 2026-12-02 | $46.99 |
+| Orange Pi Zero 3, "1GB+Power Supply" option | [Amazon listing](https://www.amazon.com/dp/B0H6HL19Q6), sold by Orange Pi. Pick the "1GB+Power Supply" size. | $46.99 |
 | microSD card, 8 GB or larger, name brand | Spares at home | $0 (high-endurance 32 GB is about $10 if one is needed) |
 | Short ethernet cable (1 to 3 ft) | | ~$3 |
 | Printed case | A1 mini | <$1 |
@@ -67,11 +69,3 @@ After it is installed, run `tailscale status` from any of my devices. The box sh
 1. **That house's upload speed.** Most US cable plans upload at only 20 to 50 Mbps. Check with speedtest.net before deciding where a box goes.
 2. **Relayed vs direct connections** (see above).
 3. **Wi-Fi.** Always use ethernet.
-
-## Next steps
-
-- [ ] Boards arrive 2026-12-02.
-- [ ] Test spare SD cards with H2testw.
-- [ ] Run `provision.sh` on the first board and confirm it works on Armbian.
-- [ ] Measure a real board, model the case in Blender, slice for the A1 mini.
-- [ ] Build the rest and drop them off.
