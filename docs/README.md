@@ -35,13 +35,15 @@ Not needed: monitor, keyboard, micro-HDMI cable (setup is over SSH), fans or hea
 
 ## Case
 
+For boards that boot from a USB card reader, print the longer case instead. See [the case comparison](../hardware/case/README.md). The rest of this section is about the original case.
+
 Print file: [`hardware/case/orange-pi-zero-3-case.stl`](../hardware/case/orange-pi-zero-3-case.stl). All 7 parts are already laid flat and fit on the 170 x 170 mm bed of an A1 mini: the box, the lid (its side hooks lock into grooves in the walls), 4 spacers for the board's mounting posts, and a bar that sits in the vertical slot on the front.
 
-![Case parts, exploded view](../hardware/case/render-exploded.png)
+![Case parts, exploded view](case-original-exploded.png)
 
 Print layout:
 
-![Case parts laid out on the print bed](../hardware/case/render-print-plate.png)
+![Case parts laid out on the print bed](case-original-print-plate.png)
 
 ## Before using spare SD cards
 
