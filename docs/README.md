@@ -11,7 +11,7 @@ Goal: 3 to 5 identical boxes, about $57 each, set up by one script.
 | VPN software | Tailscale | WireGuard encryption, works behind home routers without port forwarding, handles keys. Free plan covers 100 devices. |
 | Self-hosted control server | Not now. Headscale later if wanted. | The boxes stay the same if I switch. |
 | Board | Orange Pi Zero 3, 1GB | Gigabit ethernet on the board, roughly 150 to 300 Mbps over the VPN. Cheaper than any new prebuilt. |
-| OS | Armbian (Debian based) | Good support for the H618 chip. |
+| OS | DietPi (Debian Bookworm based) | Small, good support for the H618 chip, and it boots from a USB card reader. |
 | Case | 3D printed on the A1 mini | See [Case](#case) below. |
 | ESP32 | Rejected | Only a few Mbps of WireGuard, no Tailscale client, too little memory to route traffic. |
 | Raspberry Pi Zero 2 W | Rejected | Needs a USB ethernet adapter (about 100 Mbps max), ends up the same price and slower. |
@@ -51,22 +51,27 @@ Test each card with H2testw (free, Windows) to catch fake capacity or bad storag
 
 ## Tailscale account setup (once)
 
-1. In the Tailscale admin page, add a tag `tag:homebox` to the access policy (`tagOwners`).
-2. Create a **reusable, tagged** auth key with `tag:homebox`. Tagged devices never have their key expire, so a box won't fall off the network after 6 months.
-3. Optional: add an `autoApprovers` rule so exit nodes from `tag:homebox` are approved automatically.
+Done on 2026-12-09. In the access policy (Access controls > JSON editor):
+
+1. `tagOwners` has `"tag:homebox": ["autogroup:admin"]`. Tagged devices never have their login expire, so a box won't fall off the network after 6 months.
+2. The general access rule lists `autogroup:member`, `tag:ci` and `tag:github` as sources instead of `*`. My devices can reach the boxes and use them as exit nodes, but a box can't open connections to my other devices.
 
 ## Building each box
 
-1. Flash Armbian (Debian, minimal/server image for Orange Pi Zero 3) onto the SD card.
-2. Plug the box into my own router with ethernet and power. Find its IP on the router page and SSH in (Armbian asks for a new root password and user on first login).
-3. Copy `provision.sh` from this repo to the box and run:
+The OS is now DietPi (Bookworm, Orange Pi Zero 3 image), booting from a microSD card in a USB reader.
 
-   ```sh
-   sudo TS_KEY=tskey-auth-... sh provision.sh moms-house
-   ```
+1. Flash DietPi onto the card. Plug the box into my own router with ethernet and power and find its IP on the router page.
+2. SSH in as `root` / `dietpi`. DietPi's first-time setup runs on first login (updates, takes about 5 minutes).
+3. Set a new password for `root` and `dietpi`. Write it in `logins.txt` in this repo (ignored by git) and in `C:\my_files\my_docs\vpn_device_logins.txt`.
+4. Copy `provision.sh` from this repo to the box and run `sh provision.sh vpn-3`. Open the login link it prints.
+5. In the Tailscale admin page, Machines > `...` > Edit exit node, tick it and save.
+6. Pull the power, plug it back in, and check it comes back online in Tailscale.
+7. Label the case with the hostname.
 
-4. Approve the exit node in the Tailscale admin page (unless auto-approval is set up).
-5. Label the case with the hostname.
+| Box | Board | Hostname |
+|---|---|---|
+| 1 | MAC 02:00:dc:65:9d:77 | vpn-1 |
+| 2 | MAC 02:00:35:dd:cf:0f | vpn-2 |
 
 Do not clone one finished SD card onto the others. Every copy would carry the same Tailscale identity and they would conflict. Run the script on each box.
 
